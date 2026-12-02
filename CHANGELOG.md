@@ -4,6 +4,11 @@ All notable changes to this module are documented here.
 
 ## Unreleased
 
+### Changed
+
+- Classify terminal events with an exhaustive `RejectionReason` switch for
+  the Golib lint floor. Emitted event kinds are unchanged.
+
 ### Documentation
 
 - Clarify FIFO grant/cancellation ordering, permit and registry ownership,

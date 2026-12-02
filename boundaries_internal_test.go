@@ -199,7 +199,7 @@ func TestInternalGrantTransitionsPreserveExactAccounting(t *testing.T) {
 	live.element = policy.waiters.PushBack(live)
 	policy.queued = 3
 	policy.grantWaitersLocked(now)
-	if !expired.done || expired.terminal != ErrWaitTimeout || live.done != true || live.granted != true ||
+	if !expired.done || expired.terminal != ErrWaitTimeout || live.done != true || live.granted != true || //nolint:errorlint // exact sentinel identity is the asserted contract
 		policy.active != 2 || policy.admissions != 1 || policy.queued != 2 || live.element != nil {
 		policy.mu.Unlock()
 		t.Fatalf("grant state: expired=%+v live=%+v active=%d admissions=%d queued=%d",

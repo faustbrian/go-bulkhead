@@ -159,12 +159,14 @@ func (bulkhead *Bulkhead) failedWaitLocked(
 }
 
 func terminalEventKind(reason RejectionReason) EventKind {
+	kind := EventRejected
 	switch reason {
 	case RejectionCaller:
-		return EventCanceled
-	default:
-		return EventRejected
+		kind = EventCanceled
+	case RejectionCapacity, RejectionQueue, RejectionTimeout, RejectionShutdown, RejectionWeight, RejectionReentry:
+		// Every reason other than caller cancellation is a rejection.
 	}
+	return kind
 }
 
 // Snapshot returns a mutex-consistent state/counter copy with a new rejection

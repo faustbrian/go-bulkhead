@@ -133,6 +133,9 @@ func TestEveryAdmittedTerminalPathReleasesExactlyOnePermit(t *testing.T) {
 					released++
 				case bulkhead.EventExecuted:
 					executed++
+				case bulkhead.EventQueued, bulkhead.EventRejected, bulkhead.EventCanceled,
+					bulkhead.EventDraining, bulkhead.EventDrained:
+					// Only the successful lifecycle events are counted here.
 				}
 			}
 			if admitted != 1 || released != 1 || executed != 1 {
