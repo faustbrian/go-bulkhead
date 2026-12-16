@@ -1,0 +1,271 @@
+{
+  "schema_version": 2,
+  "entries": [
+    {
+      "rule_id": "nil-flow",
+      "path": "benchmark_test.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "0492df80cb7b038b38f6bd01771f20ca6974c1abfec89feb42df890f88d31844",
+      "count": 2
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "benchmark_test.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "1e94989e8a68b1c094adcf2871fe843ee6ebbb8d975e37aebcf8c3084ec915d2",
+      "count": 1
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "benchmark_test.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "77bd2839a7534a201b303682b24d7aedc3e3e3db7925cd1cd3ba901c5778d938",
+      "count": 1
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "benchmark_test.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "b103e39cc0fa0d53d6df11b4bfa84c59593e4d7b998268dc74be41c3bf8f2c93",
+      "count": 1
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "benchmark_test.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "fa3d9b47df1fe5020c3e511c2c8ab6462cfcce178982071ee34a72f50716419c",
+      "count": 1
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "benchmark_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "9ae8bbebf963ab114eb495b11e1e8459ef426c502126f0a471ae2d8d92dd9c74",
+      "count": 1
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "benchmark_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "9ba7686be2b629cf39e1d36e412b8eb2f927eb2e2f559042f7af52f240009f38",
+      "count": 1
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "boundaries_internal_test.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "286a751c9545cc0adc32956e622c81b6fcba6a9936ab4eef318d4e6e49bebd14",
+      "count": 1
+    },
+    {
+      "rule_id": "redundant-bool-comparison",
+      "path": "boundaries_internal_test.go",
+      "message_key": "omit-comparison",
+      "source_fingerprint": "9bd4f91bd8c7fd1dbb8bb62e4522fb58f95076407890794750ad5ad5908a16f7",
+      "count": 1
+    },
+    {
+      "rule_id": "redundant-bool-comparison",
+      "path": "boundaries_internal_test.go",
+      "message_key": "omit-comparison",
+      "source_fingerprint": "fb6278dc5e9dbaa01d59f6c629fb51cec75afb05c1f983d729b5f8d611b91785",
+      "count": 1
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "boundaries_internal_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "9ffc2c1d9b63c22150c7d4375b78fb813da93b97c39469d12689efba11622726",
+      "count": 1
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "boundaries_internal_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "e220648260f052d6cb9e9fa1455ffdcc5ea1af83aeebabce9b4f8391d018fd79",
+      "count": 1
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "bulkhead_test.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "2bc64ef7238952bd1405bc1b9566c3e8aab31cd8dc91975037dcb9272a33532b",
+      "count": 3
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "contract_test.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "144c572af1e7a5c8a052d80473c9571f39cc22e02f35b7b4cd948ee0a916f207",
+      "count": 1
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "contract_test.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "199018c5e6efde8359d7869ca37690e6e8266ce3f33aa46dda4504c525ec47a1",
+      "count": 1
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "contract_test.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "da1dcc991fd3551b99e22bb7feb0083872be9f4d3163b4739afd8c9206ea2893",
+      "count": 2
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "example_test.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "7b477c7c4084dd15cac9ada05c3406a06b6437f300989b0029129eb1c8167714",
+      "count": 3
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "example_test.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "c5d8cb6c2c91cb5cfd1d3ed26c2a746f22a0998c8339bba94fbc2ac5579e011b",
+      "count": 1
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "example_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "47a55132c32d396da7078437613362e8955eacfd01dd11720fc003705272c727",
+      "count": 1
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "example_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "60ce3e51f530eb7133ac0775ded99bfba779a0423b434c29907e1ed76d07ed5e",
+      "count": 1
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "example_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "97d9cfee16b262916b5b2e7db914319ca9cdeb13ffdcdd1224f6aab1c4aa6279",
+      "count": 1
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "execution_test.go",
+      "message_key": "nil-dereference",
+      "source_fingerprint": "92561d5e3c4928f525061718c13453164dba805379b133c080fafa1d5c91b36a",
+      "count": 1
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "execution_test.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "bc63e34701a33ee0129c93e2670d09f3d2d9cd6ae937340febe67c6371a490d9",
+      "count": 1
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "execution_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "7b1e7bdc3ff0e8f405f59e77d49d21cd54a596a8c182614017ddd8135e849549",
+      "count": 1
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "fuzz_test.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "aaea10e68bd55364de084095a6a50056b4096a402b2b68edbf9d2687c8ddbbbc",
+      "count": 2
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "fuzz_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "d2fe09571554c344b4efb7d14c0cd7eea42677d1cbed8b19011a644c4c6882fb",
+      "count": 1
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "hardening_test.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "70468fb634249183e6ee651cead9eba482014ee33d81fece42c895e6b1b26b60",
+      "count": 3
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "hardening_test.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "7d26042e33cd6d8599408a50ef4a797e818bed7e51010c7e4308ae2ab22f5fe3",
+      "count": 1
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "hardening_test.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "cddbceca2074b400d0ac7c3637e9162bfe81769408028cc694f11a21abe71e78",
+      "count": 1
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "kubernetes_model_test.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "17401fee83e75ef0b4732feb09fd6b8885c2e283b99c8e8e5b1fc260a636285b",
+      "count": 1
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "kubernetes_model_test.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "a35a331f6ea1cf7831d2b36f3231cccd50d9f7078a50de394e98c5062aa4be36",
+      "count": 1
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "model_test.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "8120d7c6fc271919d4bad6a07451bd0164bcfabd0b5a031922cd1267e6e1beef",
+      "count": 2
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "model_test.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "be95953ab2a951193dce7bf42e983ec0ba92515240283545ff1aa9534abcf85e",
+      "count": 1
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "model_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "27179574dacacffb4f792a301fd1e6920c24df1c91b104816cfefe8f5f18b47b",
+      "count": 1
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "registry.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "92d5cca2ee3ac3cfc67d61e8cb7c7b8677ed9b0b22a44f48fde42b4f928daa55",
+      "count": 1
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "registry_test.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "9da1a4c7405dc17cee8f5c6d573738b429b53b8b8fb835ed7a977e7ecb7a4f64",
+      "count": 2
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "transition_race_test.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "2fb984e3d93199b22f6303a7a72b7faad7d06e4bc11bef28617a3904d5011c51",
+      "count": 1
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "wait_test.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "1e1a226f025a018875d4b00dc1f04737b0249052ab5bf7868a2b4087071d6399",
+      "count": 1
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 2,
+  "entries": [
+    {
+      "rule_id": "resource-not-closed",
+      "path": "benchmark_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "2cd8c6eeabb2c77f2b48a5ce7727ceea2bd48c41b616c50e0a1ca7806c9e690b",
+      "count": 1
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "benchmark_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "f84345fc66e24eb53d801fb7ba4cebd5176eafafdef35fa4c4876fe2d72d3dd0",
+      "count": 2
+    }
+  ]
+}
