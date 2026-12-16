@@ -149,6 +149,13 @@
       "count": 1
     },
     {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "execution.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "7562d1775b5d5acf38577e8cc429b0de7af85cc7c24a2ecbd66a2cfe50ea627e",
+      "count": 1
+    },
+    {
       "rule_id": "nil-flow",
       "path": "execution_test.go",
       "message_key": "nil-dereference",
