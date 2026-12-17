@@ -2,7 +2,6 @@
 
 [![CI](https://github.com/faustbrian/go-bulkhead/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/faustbrian/go-bulkhead/actions/workflows/ci.yml)
 [![CodeQL](https://img.shields.io/badge/CodeQL-required-blue)](https://github.com/faustbrian/go-bulkhead/actions/workflows/ci.yml)
-[![Mutation](https://img.shields.io/badge/mutation-local_or_scheduled-blue)](CONTRIBUTING.md#verification)
 [![Documentation](https://img.shields.io/badge/docs-structural_checks_in_CI-blue)](docs/)
 [![Go Reference](https://pkg.go.dev/badge/github.com/faustbrian/go-bulkhead.svg)](https://pkg.go.dev/github.com/faustbrian/go-bulkhead)
 [![Release](https://img.shields.io/github/v/release/faustbrian/go-bulkhead?sort=semver)](https://github.com/faustbrian/go-bulkhead/releases)
@@ -174,11 +173,9 @@ latency need workload-specific alerting or carefully reviewed custom metrics.
 
 ## Documentation
 
-Start with `go test ./...` for ordinary source work. `make check` and `make ci`
-use bounded local verification, including focused permit/cancellation/drain race
-assertions. See [contributor guidance](CONTRIBUTING.md#verification) for focused
-fuzzing and selected full/release checks; mutation is optional local or scheduled
-assurance, not a PR prerequisite.
+Start with `go test ./...` for ordinary source work, then run
+`scripts/check.sh` for the same checks CI runs. See
+[contributor guidance](CONTRIBUTING.md#verification) for focused fuzzing.
 
 - [Documentation index](docs/README.md)
 - [API reference](docs/api.md)
@@ -188,10 +185,6 @@ assurance, not a PR prerequisite.
 - [Security policy and reporting guidance](SECURITY.md)
 - [Compatibility policy](COMPATIBILITY.md)
 - [Release history](CHANGELOG.md)
-
-For ecosystem-wide selection and ownership guidance, see the versioned
-[Golib ecosystem index](https://github.com/faustbrian/go-library-tools/blob/v1.8.4/docs/ecosystem/README.md)
-and its [Resilience family](https://github.com/faustbrian/go-library-tools/blob/v1.8.4/docs/ecosystem/design-language.md#package-families-and-selection).
 
 ## License
 
