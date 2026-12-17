@@ -7,9 +7,8 @@
 3. Inspect direct consumers when changing a public or composition contract.
 4. Preserve unrelated work and generated/corpus provenance.
 
-An ordinary fix stays in this repository. It does not require sibling checkouts,
-Tools edits, ecosystem catalog updates or agent-goal ledgers. Change manifests
-only when their owned facts change, not merely because source changed.
+An ordinary fix stays in this repository. It does not require sibling
+checkouts or changes in any other repository.
 
 ## Changes
 
@@ -34,78 +33,51 @@ prerequisite. Investigate viable survivors and add focused regressions for real
 defects; moving a campaign off PRs does not waive a confirmed correctness or
 security defect. Equivalent/invalid mutants retain reviewed narrow dispositions.
 
-Do not fork shared verification workflows, add permanent replacements, machine-specific
+Do not add permanent replacements, machine-specific
 paths, bypass flags, broad mutation exclusions, or aggregate quality metrics
 that hide a failing package.
 
 ## Verification
 
-For ordinary source work, `go test ./...` runs deterministic tests, fuzz seeds
-and saved corpus regressions. With the qualified verifier selected by repository
-policy, use:
+`scripts/check.sh` runs the same checks as CI: `go vet`, `go test -race`, the
+glippy lint configured in `.glippy.toml`, govulncheck and gosec. Tool versions
+are pinned in `tools/go.mod`, so the Go toolchain is the only prerequisite.
+Run one step with `scripts/check.sh test` (or `vet`, `lint`, `vuln`, `gosec`).
+`API_BASE=<commit> scripts/check.sh api` fails on incompatible API changes
+since that commit; CI runs it against the pull request's base.
 
-```bash
-make inventory
-make check
-make ci
-```
+The race-enabled tests include the admission-versus-close,
+cancellation-versus-release, exactly-once duplicate release and caller-bounded
+drain assertions. `benchmarks/comparison` and `integration/resilience` are
+internal modules: CI runs their vet, tests, lint and gosec, but not the race
+detector or the API comparison, as before.
 
-`check` and `ci` use bounded local checks, including the named race assertions
-in `.golib.yaml` for admission versus close, cancellation versus release,
-exactly-once duplicate release, and caller-bounded drain. These run once with a
-two-minute timeout, not a broad stress campaign. CI consumes the checksum-pinned
-public Tools binary without an ordinary verifier source build.
-Documentation changes need relevant structure, links and examples, not unrelated
-runtime work. Public API, concurrency and composition changes retain their
-affected compatibility, race and direct integration-consumer checks.
-
-For active exploration, select one fuzz target and a small budget; long campaigns
-remain explicit full assurance. Optional local mutation selects one package with
-the qualified verifier. These examples are not all-change requirements:
+CI also runs `scripts/check-docs.sh` (also `make docs`) and a short fuzz smoke
+for both root fuzz targets. Documentation changes need relevant structure,
+links and examples, not unrelated runtime work. Public API, concurrency and
+composition changes retain their affected compatibility, race and direct
+integration-consumer checks. For active exploration, select one fuzz target and
+a small budget:
 
 ```bash
 GOMAXPROCS=2 go test -run '^$' -fuzz '^FuzzPermitHistoriesConserveCapacity$' -fuzztime=2s -parallel=1 -timeout=2m .
-golib mutation --module . --package .
 ```
 
-`make check-full` retains explicit full assurance; relevant release qualification
-uses `golib release dry-run --module .`. Select these for their material risk or
-release boundary, not every commit. Report unavailable/failed checks honestly;
-a fast local pass is not public-release or hosted-CI qualification.
+glippy accepts the existing findings recorded in each module's `.glippy-baseline.json`; new
+findings fail. Fix a finding, or suppress it inline with
+`//glippy:ignore <rule> <reason>`. Regenerate the baseline after fixing
+findings with:
 
-## Selected Monthly Assurance
+```bash
+GOWORK=off go tool -modfile=tools/go.mod glippy lint --config=.glippy.toml --generate-baseline=.glippy-baseline.json ./...
+```
 
-The owner-level [selected-assurance caller](.github/workflows/assurance.yml) is
-configured for main only, on day 13 of each month at 06:47 UTC. It selects one
-of the 2 current declared root-module fuzz targets using the shared UTC-week
-rotation, with 30 seconds of active exploration. The selected risks are
-rejection of invalid or unbounded configuration and conservation of active plus
-available permit capacity through bounded acquire/release histories. The nested
-resilience-composition consumer and competitor benchmarks retain their separate
-full/manual qualification; this root selection does not execute those modules.
-
-Base-free ordinary checks execute deterministic seeds, not active exploration;
-committed-range CI selects affected active smoke. Manual assurance requires an
-exact anchored selector from the root fuzz operation in `.golib.yaml`, for
-example `^FuzzPermitHistoriesConserveCapacity$`.
-Empty, unknown and malformed selections refuse. The shared job bounds setup
-and execution to ten minutes, active workers and CPU to two, owned memory to
-2 GiB, native output to 1 MiB and private-cache lifetime. Failure, cancellation,
-exhausted budgets and cleanup refusal remain attributable failures. This lane
-does not run mutation or replace Required, original full fuzz budgets,
-explicit `make check-full`, or relevant release qualification.
+Secret scanning runs gitleaks with `.gitleaks.toml`. Reviewed false positives
+go in `.gitleaksignore` as exact finding fingerprints.
 
 ## Adding A Module
 
 Follow [repository structure policy](AGENTS.md#repository-structure). New modules
-require an explicit purpose, ownership boundary, dependency review, package
-catalog entry, full quality gates, documentation, changelog, license, security
-policy, compatibility plan, and release dry-run.
-
-## Source documentation
-
-Use the authenticated Tools v2.4.0 release declared in `.golib.yaml`.
-`make source-docs-check` checks all tracked Go documentation without compilation.
-It is required by `make check`, `make check-full` and `make ci`; shared CI selects
-the same strict check and cannot pass its required result if the check fails.
-Semantic contract review and the native documentation/examples remain necessary.
+require an explicit purpose, ownership boundary, dependency review, full
+quality gates, documentation, changelog, license, security policy and
+compatibility plan.

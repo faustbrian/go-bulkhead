@@ -6,6 +6,12 @@ All notable changes to this module are documented here.
 
 ### Changed
 
+- Run CI with this repository's own `scripts/check.sh` and standard tools
+  pinned in `tools/go.mod`: `go vet`, race-enabled tests, glippy, govulncheck,
+  gosec, gitleaks and apidiff, plus the existing documentation check. The
+  repository no longer depends on go-library-tools; `.golib.yaml`,
+  `modules.json`, `packages.json`, the golib Makefile targets, the cspell
+  setup, the API text baseline and the `.verification` evidence are removed.
 - Classify terminal events with an exhaustive `RejectionReason` switch for
   the Golib lint floor. Emitted event kinds are unchanged.
 
